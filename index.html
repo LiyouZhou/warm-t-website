@@ -228,9 +228,18 @@
         padding: 0 0 2.5rem;
       }
 
-      .video-frame-card {
-        max-width: 900px;
+      .carousel-stage {
+        display: grid;
+        grid-template-columns: 48px minmax(0, 1fr) 48px;
+        align-items: center;
+        gap: 0.9rem;
+        max-width: 1024px;
         margin: 0 auto;
+      }
+
+      .video-frame-card {
+        width: 100%;
+        min-width: 0;
         border: 1px solid var(--line);
         background: var(--surface);
       }
@@ -282,44 +291,38 @@
         outline-offset: 2px;
       }
 
-      .carousel-nav {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.4rem;
-      }
-
       .carousel-counter {
-        min-width: 2.6rem;
         color: var(--muted);
-        font-size: 0.8rem;
+        font-size: 0.82rem;
         font-weight: 600;
         font-variant-numeric: tabular-nums;
-        text-align: center;
       }
 
       .carousel-arrow {
         display: inline-flex;
-        width: 32px;
-        height: 32px;
+        width: 48px;
+        height: 48px;
         align-items: center;
         justify-content: center;
-        border: 1px solid var(--line);
-        border-radius: 3px;
+        border: 1.5px solid #b8c4bc;
+        border-radius: 999px;
         background: var(--surface);
         color: var(--ink);
+        box-shadow: 0 2px 8px rgb(23 34 31 / 8%);
         cursor: pointer;
-        transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+        transition: background 140ms ease, color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
       }
 
       .carousel-arrow:hover {
         border-color: var(--ink);
         background: var(--ink);
         color: #ffffff;
+        box-shadow: 0 4px 12px rgb(23 34 31 / 16%);
       }
 
       .carousel-arrow svg {
-        width: 15px;
-        height: 15px;
+        width: 22px;
+        height: 22px;
       }
 
       .video-slide[hidden] {
@@ -576,6 +579,21 @@
           padding: 2rem 0 1.75rem;
         }
 
+        .carousel-stage {
+          grid-template-columns: 34px minmax(0, 1fr) 34px;
+          gap: 0.45rem;
+        }
+
+        .carousel-arrow {
+          width: 34px;
+          height: 34px;
+        }
+
+        .carousel-arrow svg {
+          width: 17px;
+          height: 17px;
+        }
+
         .figure-grid-two {
           grid-template-columns: 1fr;
         }
@@ -652,72 +670,74 @@
 
         <!-- Video Carousel: First, front and center -->
         <section class="video-spotlight" id="video" aria-label="WARM-T videos">
-          <div class="video-frame-card" id="video-carousel" role="region" aria-roledescription="carousel" aria-label="WARM-T demonstration and explainer videos">
-            <div class="carousel-bar">
-              <div class="carousel-tabs" role="tablist" aria-label="Select video">
-                <button
-                  type="button"
-                  class="carousel-tab"
-                  id="tab-video-1"
-                  role="tab"
-                  aria-selected="true"
-                  aria-controls="slide-video-1"
-                  data-slide-index="0">
-                  01 · Teleoperation Demo
-                </button>
-                <button
-                  type="button"
-                  class="carousel-tab"
-                  id="tab-video-2"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="slide-video-2"
-                  data-slide-index="1">
-                  02 · Paper Explainer
-                </button>
-              </div>
-              <div class="carousel-nav">
-                <button type="button" class="carousel-arrow" id="carousel-prev" aria-label="Previous video">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-                </button>
+          <div class="carousel-stage" id="video-carousel" role="region" aria-roledescription="carousel" aria-label="WARM-T demonstration and explainer videos">
+            <button type="button" class="carousel-arrow carousel-arrow--prev" id="carousel-prev" aria-label="Previous video">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+
+            <div class="video-frame-card">
+              <div class="carousel-bar">
+                <div class="carousel-tabs" role="tablist" aria-label="Select video">
+                  <button
+                    type="button"
+                    class="carousel-tab"
+                    id="tab-video-1"
+                    role="tab"
+                    aria-selected="true"
+                    aria-controls="slide-video-1"
+                    data-slide-index="0">
+                    01 · Teleoperation Demo
+                  </button>
+                  <button
+                    type="button"
+                    class="carousel-tab"
+                    id="tab-video-2"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="slide-video-2"
+                    data-slide-index="1">
+                    02 · Paper Explainer
+                  </button>
+                </div>
                 <span class="carousel-counter" id="carousel-counter" aria-live="polite">1 / 2</span>
-                <button type="button" class="carousel-arrow" id="carousel-next" aria-label="Next video">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-                </button>
+              </div>
+
+              <div class="video-slide" id="slide-video-1" role="tabpanel" aria-labelledby="tab-video-1">
+                <div class="video-embed">
+                  <iframe
+                    src="https://www.youtube.com/embed/pMWRZaUNglI?enablejsapi=1"
+                    title="Whole-Arm Teleoperation for Intuitive Robotic Manipulation"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen>
+                  </iframe>
+                </div>
+                <div class="video-meta">
+                  <p><strong>Whole-Arm Teleoperation for Intuitive Robotic Manipulation</strong> — real-world WARM-T demonstrations across Franka FR3, OpenArm 2.0, and Sciurus17.</p>
+                  <a class="resource-link" href="https://www.youtube.com/watch?v=pMWRZaUNglI" target="_blank" rel="noopener noreferrer">Watch on YouTube &rarr;</a>
+                </div>
+              </div>
+
+              <div class="video-slide" id="slide-video-2" role="tabpanel" aria-labelledby="tab-video-2" hidden>
+                <div class="video-embed">
+                  <iframe
+                    src="https://www.youtube.com/embed/SSM7DM2-s4Y?enablejsapi=1"
+                    title="WARM-T: Whole Arm Teleoperation for Robot Manipulation and Learning"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen>
+                  </iframe>
+                </div>
+                <div class="video-meta">
+                  <p><strong>WARM-T Paper Explainer</strong> — walkthrough of our virtual model control retargeting method, whole-arm dexterity, tunable compliance, and policy learning results.</p>
+                  <a class="resource-link" href="https://youtu.be/SSM7DM2-s4Y" target="_blank" rel="noopener noreferrer">Watch on YouTube &rarr;</a>
+                </div>
               </div>
             </div>
 
-            <div class="video-slide" id="slide-video-1" role="tabpanel" aria-labelledby="tab-video-1">
-              <div class="video-embed">
-                <iframe
-                  src="https://www.youtube.com/embed/pMWRZaUNglI?enablejsapi=1"
-                  title="Whole-Arm Teleoperation for Intuitive Robotic Manipulation"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerpolicy="strict-origin-when-cross-origin"
-                  allowfullscreen>
-                </iframe>
-              </div>
-              <div class="video-meta">
-                <p><strong>Whole-Arm Teleoperation for Intuitive Robotic Manipulation</strong> — real-world WARM-T demonstrations across Franka FR3, OpenArm 2.0, and Sciurus17.</p>
-                <a class="resource-link" href="https://www.youtube.com/watch?v=pMWRZaUNglI" target="_blank" rel="noopener noreferrer">Watch on YouTube &rarr;</a>
-              </div>
-            </div>
-
-            <div class="video-slide" id="slide-video-2" role="tabpanel" aria-labelledby="tab-video-2" hidden>
-              <div class="video-embed">
-                <iframe
-                  src="https://www.youtube.com/embed/SSM7DM2-s4Y?enablejsapi=1"
-                  title="WARM-T: Whole Arm Teleoperation for Robot Manipulation and Learning"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerpolicy="strict-origin-when-cross-origin"
-                  allowfullscreen>
-                </iframe>
-              </div>
-              <div class="video-meta">
-                <p><strong>WARM-T Paper Explainer</strong> — walkthrough of our virtual model control retargeting method, whole-arm dexterity, tunable compliance, and policy learning results.</p>
-                <a class="resource-link" href="https://youtu.be/SSM7DM2-s4Y" target="_blank" rel="noopener noreferrer">Watch on YouTube &rarr;</a>
-              </div>
-            </div>
+            <button type="button" class="carousel-arrow carousel-arrow--next" id="carousel-next" aria-label="Next video">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
           </div>
 
           <!-- Collapsed Abstract Block -->
