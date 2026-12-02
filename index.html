@@ -344,6 +344,59 @@
         border: 0;
       }
 
+      .video-poster {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        border: 0;
+        background: #101614;
+        cursor: pointer;
+      }
+
+      .video-poster img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .video-poster:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: -3px;
+      }
+
+      .video-play-btn {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        display: inline-flex;
+        width: 68px;
+        height: 48px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        background: rgb(224 28 24 / 92%);
+        color: #ffffff;
+        box-shadow: 0 4px 16px rgb(0 0 0 / 35%);
+        transform: translate(-50%, -50%);
+        transition: background 140ms ease, transform 140ms ease;
+      }
+
+      .video-poster:hover .video-play-btn,
+      .video-poster:focus-visible .video-play-btn {
+        background: #ff0000;
+        transform: translate(-50%, -50%) scale(1.06);
+      }
+
+      .video-play-btn svg {
+        width: 24px;
+        height: 24px;
+        margin-left: 2px;
+      }
+
       .video-meta {
         display: flex;
         flex-wrap: wrap;
@@ -704,13 +757,21 @@
 
               <div class="video-slide" id="slide-video-1" role="tabpanel" aria-labelledby="tab-video-1">
                 <div class="video-embed">
-                  <iframe
-                    src="https://www.youtube.com/embed/pMWRZaUNglI?enablejsapi=1"
-                    title="Whole-Arm Teleoperation for Intuitive Robotic Manipulation"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    allowfullscreen>
-                  </iframe>
+                  <button
+                    type="button"
+                    class="video-poster"
+                    data-youtube-id="pMWRZaUNglI"
+                    data-video-title="Whole-Arm Teleoperation for Intuitive Robotic Manipulation"
+                    aria-label="Play video: Whole-Arm Teleoperation for Intuitive Robotic Manipulation">
+                    <img
+                      src="https://i.ytimg.com/vi/pMWRZaUNglI/maxresdefault.jpg"
+                      alt="Whole-Arm Teleoperation for Intuitive Robotic Manipulation video preview"
+                      width="1280"
+                      height="720">
+                    <span class="video-play-btn" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 19 12 8 19 8 5"/></svg>
+                    </span>
+                  </button>
                 </div>
                 <div class="video-meta">
                   <p><strong>Whole-Arm Teleoperation for Intuitive Robotic Manipulation</strong> — real-world WARM-T demonstrations across Franka FR3, OpenArm 2.0, and Sciurus17.</p>
@@ -720,13 +781,21 @@
 
               <div class="video-slide" id="slide-video-2" role="tabpanel" aria-labelledby="tab-video-2" hidden>
                 <div class="video-embed">
-                  <iframe
-                    src="https://www.youtube.com/embed/SSM7DM2-s4Y?enablejsapi=1"
-                    title="WARM-T: Whole Arm Teleoperation for Robot Manipulation and Learning"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    allowfullscreen>
-                  </iframe>
+                  <button
+                    type="button"
+                    class="video-poster"
+                    data-youtube-id="SSM7DM2-s4Y"
+                    data-video-title="WARM-T: Whole Arm Teleoperation for Robot Manipulation and Learning"
+                    aria-label="Play video: WARM-T: Whole Arm Teleoperation for Robot Manipulation and Learning">
+                    <img
+                      src="https://i.ytimg.com/vi/SSM7DM2-s4Y/maxresdefault.jpg"
+                      alt="WARM-T: Whole Arm Teleoperation for Robot Manipulation and Learning explainer preview"
+                      width="1280"
+                      height="720">
+                    <span class="video-play-btn" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 19 12 8 19 8 5"/></svg>
+                    </span>
+                  </button>
                 </div>
                 <div class="video-meta">
                   <p><strong>WARM-T Paper Explainer</strong> — walkthrough of our virtual model control retargeting method, whole-arm dexterity, tunable compliance, and policy learning results.</p>
@@ -911,6 +980,20 @@
             showSlide(currentIndex + 1);
           });
         }
+
+        carousel.querySelectorAll(".video-poster").forEach(function (poster) {
+          poster.addEventListener("click", function () {
+            var videoId = poster.getAttribute("data-youtube-id");
+            var title = poster.getAttribute("data-video-title") || "YouTube video";
+            var iframe = document.createElement("iframe");
+            iframe.src = "https://www.youtube.com/embed/" + videoId + "?autoplay=1&rel=0&enablejsapi=1";
+            iframe.title = title;
+            iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+            iframe.referrerPolicy = "strict-origin-when-cross-origin";
+            iframe.allowFullscreen = true;
+            poster.replaceWith(iframe);
+          });
+        });
 
         carousel.addEventListener("keydown", function (event) {
           if (event.key === "ArrowLeft") {
